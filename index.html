@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>El Tabaquismo | Exposición</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:#0b0f14;
+    color:white;
+    line-height:1.7;
+}
+
+/* =========================
+   MENÚ
+========================= */
+
+nav{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    background:rgba(5,8,12,0.95);
+    backdrop-filter:blur(10px);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:15px;
+    z-index:1000;
+    border-bottom:1px solid #252d35;
+}
+
+nav ul{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px;
+    list-style:none;
+}
+
+nav a{
+    color:#ddd;
+    text-decoration:none;
+    padding:8px 14px;
+    border-radius:20px;
+    transition:.3s;
+    font-size:14px;
+}
+
+nav a:hover{
+    background:#e63946;
+    color:white;
+}
+
+/* =========================
+   PORTADA
+========================= */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:100px 20px 60px;
+
+    background:
+    linear-gradient(rgba(5,8,12,.78),rgba(5,8,12,.95)),
+    radial-gradient(circle at center,#3a1115,#0b0f14 60%);
+}
+
+.hero-content{
+    max-width:900px;
+}
+
+.smoke{
+    font-size:80px;
+    margin-bottom:10px;
+    animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-12px);}
+}
+
+.hero h1{
+    font-size:clamp(45px,8vw,90px);
+    text-transform:uppercase;
+    letter-spacing:5px;
+}
+
+.hero h1 span{
+    color:#e63946;
+}
+
+.hero p{
+    margin-top:20px;
+    color:#bbb;
+    font-size:20px;
+}
+
+.expositores{
+    margin-top:35px;
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.nombre{
+    background:#151c24;
+    border:1px solid #343d47;
+    padding:12px 20px;
+    border-radius:30px;
+}
+
+/* =========================
+   SECCIONES
+========================= */
+
+section{
+    padding:100px 8%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:55px;
+}
+
+.section-title h2{
+    font-size:40px;
+    margin-bottom:10px;
+}
+
+.section-title span{
+    color:#e63946;
+}
+
+.section-title p{
+    color:#aaa;
+}
+
+/* =========================
+   TARJETAS
+========================= */
+
+.cards{
+    max-width:1100px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:#111820;
+    padding:30px;
+    border-radius:18px;
+    border:1px solid #27313b;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    border-color:#e63946;
+    box-shadow:0 15px 40px rgba(230,57,70,.12);
+}
+
+.icon{
+    font-size:45px;
+    margin-bottom:15px;
+}
+
+.card h3{
+    color:#e63946;
+    margin-bottom:10px;
+    font-size:22px;
+}
+
+.card p{
+    color:#c5c5c5;
+}
+
+/* =========================
+   EXPOSITORES
+========================= */
+
+.expositor{
+    max-width:1100px;
+    margin:30px auto;
+    padding:35px;
+    background:#111820;
+    border-left:5px solid #e63946;
+    border-radius:15px;
+}
+
+.expositor h3{
+    font-size:28px;
+    color:#e63946;
+    margin-bottom:15px;
+}
+
+.expositor h4{
+    color:#fff;
+    margin-top:20px;
+    margin-bottom:8px;
+}
+
+.expositor p{
+    color:#c9c9c9;
+}
+
+/* =========================
+   DESTACADO
+========================= */
+
+.highlight{
+    max-width:1000px;
+    margin:auto;
+    padding:45px;
+    border-radius:20px;
+    text-align:center;
+    background:#151c24;
+    border:1px solid #323c47;
+}
+
+.highlight h3{
+    font-size:30px;
+    color:#e63946;
+    margin-bottom:15px;
+}
+
+/* =========================
+   ESTADÍSTICAS
+========================= */
+
+.stats{
+    max-width:1100px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+}
+
+.stat{
+    text-align:center;
+    background:#111820;
+    padding:30px;
+    border-radius:15px;
+}
+
+.stat .number{
+    font-size:45px;
+    font-weight:bold;
+    color:#e63946;
+}
+
+.stat p{
+    color:#aaa;
+}
+
+/* =========================
+   LISTAS
+========================= */
+
+.lista{
+    max-width:900px;
+    margin:auto;
+}
+
+.lista li{
+    margin:15px 0;
+    background:#111820;
+    padding:15px 20px;
+    border-radius:10px;
+    list-style:none;
+    border-left:4px solid #e63946;
+}
+
+/* =========================
+   CONCLUSIÓN
+========================= */
+
+.conclusion{
+    background:
+    linear-gradient(rgba(11,15,20,.9),rgba(11,15,20,.9)),
+    radial-gradient(circle,#42151b,#0b0f14);
+    text-align:center;
+}
+
+.conclusion-box{
+    max-width:900px;
+    margin:auto;
+}
+
+.conclusion h2{
+    font-size:45px;
+    color:#e63946;
+    margin-bottom:25px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+    background:#06090d;
+    text-align:center;
+    padding:35px 20px;
+    color:#777;
+}
+
+footer strong{
+    color:#e63946;
+}
+
+/* =========================
+   BOTÓN ARRIBA
+========================= */
+
+.top{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    width:45px;
+    height:45px;
+    background:#e63946;
+    color:white;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-decoration:none;
+    font-size:20px;
+    z-index:999;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:600px){
+
+    nav{
+        padding:10px;
+    }
+
+    nav a{
+        font-size:12px;
+        padding:6px 9px;
+    }
+
+    section{
+        padding:80px 5%;
+    }
+
+    .hero h1{
+        letter-spacing:2px;
+    }
+
+    .smoke{
+        font-size:60px;
+    }
+
+    .expositor{
+        padding:25px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     MENÚ
+========================= -->
+
+<nav>
+<ul>
+<li><a href="#inicio">Inicio</a></li>
+<li><a href="#que-es">¿Qué es?</a></li>
+<li><a href="#causas">Causas</a></li>
+<li><a href="#efectos">Efectos</a></li>
+<li><a href="#expositores">Expositores</a></li>
+<li><a href="#prevencion">Prevención</a></li>
+<li><a href="#conclusion">Conclusión</a></li>
+</ul>
+</nav>
+
+
+<!-- =========================
+     INICIO
+========================= -->
+
+<header class="hero" id="inicio">
+
+<div class="hero-content">
+
+<div class="smoke">🚭</div>
+
+<h1>
+EL <span>TABAQUISMO</span>
+</h1>
+
+<p>
+Una exposición sobre sus causas, consecuencias,
+efectos en el organismo y prevención.
+</p>
+
+<div class="expositores">
+
+<div class="nombre">Génesis</div>
+<div class="nombre">Elgin</div>
+<div class="nombre">Amaida</div>
+<div class="nombre">Diego</div>
+
+</div>
+
+</div>
+
+</header>
+
+
+<!-- =========================
+     ¿QUÉ ES?
+========================= -->
+
+<section id="que-es">
+
+<div class="section-title">
+
+<h2>¿Qué es el <span>tabaquismo?</span></h2>
+
+<p>
+Conozcamos este problema y por qué representa un riesgo para la salud.
+</p>
+
+</div>
+
+<div class="highlight">
+
+<h3>El tabaquismo</h3>
+
+<p>
+El tabaquismo es la dependencia y consumo habitual de productos
+de tabaco. La sustancia que produce principalmente la dependencia
+es la nicotina, que actúa sobre el cerebro y puede generar
+adicción.
+</p>
+
+<br>
+
+<p>
+El consumo de tabaco no solamente afecta a la persona que fuma.
+El humo también puede afectar a las personas que se encuentran
+cerca, especialmente cuando existe exposición frecuente al humo
+del tabaco.
+</p>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     CAUSAS
+========================= -->
+
+<section id="causas">
+
+<div class="section-title">
+
+<h2>¿Por qué las personas <span>empiezan a fumar?</span></h2>
+
+<p>Existen diferentes factores que pueden influir.</p>
+
+</div>
+
+<div class="cards">
+
+<div class="card">
+
+<div class="icon">👥</div>
+
+<h3>Presión social</h3>
+
+<p>
+La influencia de amigos o compañeros puede llevar a una persona
+a probar el tabaco, especialmente durante la adolescencia.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<div class="icon">🧠</div>
+
+<h3>Curiosidad</h3>
+
+<p>
+Algunas personas comienzan por curiosidad o por querer
+experimentar algo que observan en otras personas.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<div class="icon">📺</div>
+
+<h3>Influencia del entorno</h3>
+
+<p>
+La publicidad, las películas, las redes sociales y el entorno
+pueden influir en la percepción que una persona tiene sobre fumar.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<div class="icon">😟</div>
+
+<h3>Estrés</h3>
+
+<p>
+Algunas personas recurren al tabaco buscando manejar situaciones
+de estrés, aunque fumar no constituye una solución saludable.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     EFECTOS
+========================= -->
+
+<section id="efectos">
+
+<div class="section-title">
+
+<h2>Efectos del tabaco en el <span>organismo</span></h2>
+
+<p>El tabaquismo puede afectar diferentes sistemas del cuerpo.</p>
+
+</div>
+
+<div class="cards">
+
+<div class="card">
+
+<div class="icon">🫁</div>
+
+<h3>Sistema respiratorio</h3>
+
+<p>
+El consumo de tabaco puede perjudicar los pulmones y aumentar
+el riesgo de enfermedades respiratorias.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<div class="icon">❤️</div>
+
+<h3>Sistema cardiovascular</h3>
+
+<p>
+Fumar puede afectar los vasos sanguíneos y aumentar el riesgo
+de enfermedades cardiovasculares.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<div class="icon">🧠</div>
+
+<h3>Cerebro</h3>
+
+<p>
+La nicotina produce dependencia y puede hacer que la persona
+tenga dificultades para dejar de consumir tabaco.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<div class="icon">🦷</div>
+
+<h3>Boca</h3>
+
+<p>
+El tabaco puede afectar la salud bucal y aumentar el riesgo
+de diferentes enfermedades de la boca.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     CONSECUENCIAS
+========================= -->
+
+<section>
+
+<div class="section-title">
+
+<h2>Consecuencias del <span>tabaquismo</span></h2>
+
+<p>Algunos efectos pueden aparecer a corto o largo plazo.</p>
+
+</div>
+
+<ul class="lista">
+
+<li>⚠️ Dependencia de la nicotina.</li>
+
+<li>🫁 Mayor riesgo de enfermedades respiratorias.</li>
+
+<li>❤️ Mayor riesgo de enfermedades cardiovasculares.</li>
+
+<li>🦷 Problemas de salud bucal.</li>
+
+<li>🧠 Puede generar dependencia psicológica y física.</li>
+
+<li>🚬 Afecta también a las personas expuestas al humo.</li>
+
+<li>🏥 Puede aumentar el riesgo de desarrollar diferentes enfermedades graves.</li>
+
+</ul>
+
+</section>
+
+
+<!-- =========================
+     EXPOSITORES
+========================= -->
+
+<section id="expositores">
+
+<div class="section-title">
+
+<h2>Nuestros <span>expositores</span></h2>
+
+<p>Información preparada para nuestra exposición.</p>
+
+</div>
+
+
+<!-- GÉNESIS - INFO ORIGINAL DE ELGIN -->
+
+<div class="expositor">
+
+<h3>👩 Génesis</h3>
+
+<h4>Introducción al tabaquismo</h4>
+
+<p>
+El tabaquismo es un problema de salud que afecta a millones de
+personas. Se caracteriza por el consumo habitual de productos
+derivados del tabaco y está relacionado principalmente con la
+adicción a la nicotina.
+</p>
+
+<h4>¿Qué contiene el tabaco?</h4>
+
+<p>
+El humo del tabaco contiene miles de sustancias químicas.
+Entre ellas existen sustancias que pueden ser perjudiciales
+para el organismo. La nicotina es la principal responsable
+de la dependencia.
+</p>
+
+<h4>Importancia del tema</h4>
+
+<p>
+Hablar sobre el tabaquismo permite conocer sus riesgos y
+comprender la importancia de tomar decisiones responsables
+para proteger nuestra salud.
+</p>
+
+</div>
+
+
+<!-- ELGIN - INFO ORIGINAL DE GÉNESIS -->
+
+<div class="expositor">
+
+<h3>👨 Elgin</h3>
+
+<h4>¿Cómo afecta el tabaquismo?</h4>
+
+<p>
+El tabaquismo puede afectar diferentes órganos y sistemas
+del cuerpo. Los pulmones son especialmente vulnerables,
+pero sus efectos también pueden relacionarse con el corazón,
+los vasos sanguíneos y otros órganos.
+</p>
+
+<h4>Efectos respiratorios</h4>
+
+<p>
+El consumo de tabaco puede irritar las vías respiratorias,
+afectar la función pulmonar y aumentar el riesgo de
+enfermedades respiratorias.
+</p>
+
+<h4>Dependencia</h4>
+
+<p>
+La nicotina puede producir dependencia. Por eso, una persona
+que consume tabaco puede encontrar dificultades para dejarlo,
+incluso cuando conoce sus consecuencias.
+</p>
+
+</div>
+
+
+<!-- AMAIDA -->
+
+<div class="expositor">
+
+<h3>👩 Amaida</h3>
+
+<h4>Consecuencias para la salud</h4>
+
+<p>
+El tabaquismo está relacionado con un mayor riesgo de
+enfermedades graves. Sus consecuencias pueden afectar
+la calidad de vida y producir problemas en diferentes
+sistemas del organismo.
+</p>
+
+<h4>Tabaquismo pasivo</h4>
+
+<p>
+El humo del tabaco también puede afectar a las personas
+que no fuman pero que están expuestas al humo producido
+por otras personas.
+</p>
+
+<h4>Responsabilidad</h4>
+
+<p>
+Prevenir el consumo de tabaco es una responsabilidad
+individual y colectiva. Informarse correctamente permite
+tomar mejores decisiones.
+</p>
+
+</div>
+
+
+<!-- DIEGO -->
+
+<div class="expositor">
+
+<h3>👨 Diego</h3>
+
+<h4>Prevención</h4>
+
+<p>
+La prevención es una de las principales herramientas para
+reducir el consumo de tabaco. Es importante conocer sus
+riesgos, evitar la presión social y desarrollar hábitos
+saludables.
+</p>
+
+<h4>¿Cómo podemos prevenirlo?</h4>
+
+<p>
+Podemos prevenir el tabaquismo mediante la educación,
+la comunicación, el apoyo familiar, actividades deportivas
+y recreativas y evitando ambientes donde se fomente el
+consumo de tabaco.
+</p>
+
+<h4>Mensaje final</h4>
+
+<p>
+Cuidar nuestra salud significa tomar decisiones conscientes.
+Decir no al tabaco puede ayudarnos a proteger nuestro cuerpo
+y nuestro futuro.
+</p>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     PREVENCIÓN
+========================= -->
+
+<section id="prevencion">
+
+<div class="section-title">
+
+<h2>¿Cómo podemos <span>prevenirlo?</span></h2>
+
+<p>La información y la educación son herramientas importantes.</p>
+
+</div>
+
+<div class="cards">
+
+<div class="card">
+
+<div class="icon">📚</div>
+
+<h3>Informarse</h3>
+
+<p>
+Conocer los riesgos reales del tabaco ayuda a tomar decisiones
+responsables.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<div class="icon">🏃</div>
+
+<h3>Vida saludable</h3>
+
+<p>
+Realizar actividad física y mantener hábitos saludables puede
+contribuir al bienestar general.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<div class="icon">👨‍👩‍👧</div>
+
+<h3>Apoyo familiar</h3>
+
+<p>
+La comunicación y el apoyo de familiares y personas de confianza
+pueden ayudar a prevenir el consumo.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<div class="icon">🚫</div>
+
+<h3>Aprender a decir no</h3>
+
+<p>
+Es importante tener la confianza necesaria para rechazar
+la presión de otras personas.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     DATOS IMPORTANTES
+========================= -->
+
+<section>
+
+<div class="section-title">
+
+<h2>Mensaje <span>importante</span></h2>
+
+</div>
+
+<div class="highlight">
+
+<h3>🚭 Tu salud importa</h3>
+
+<p>
+El tabaquismo es prevenible. Conocer sus riesgos permite
+comprender por qué es importante evitar el consumo de tabaco
+y promover estilos de vida saludables.
+</p>
+
+<br>
+
+<p>
+Una decisión saludable hoy puede contribuir al bienestar
+del futuro.
+</p>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     CONCLUSIÓN
+========================= -->
+
+<section class="conclusion" id="conclusion">
+
+<div class="conclusion-box">
+
+<h2>Conclusión</h2>
+
+<p>
+El tabaquismo es un problema que puede afectar seriamente
+la salud física y el bienestar de las personas. La nicotina
+puede generar dependencia y el consumo de tabaco está
+relacionado con diferentes enfermedades.
+</p>
+
+<br>
+
+<p>
+Por esta razón, es fundamental informarnos, prevenir el
+consumo y promover hábitos saludables. La educación y el
+apoyo de nuestra familia y comunidad son herramientas
+importantes para tomar mejores decisiones.
+</p>
+
+<br>
+
+<h3>🚭 ¡Cuidar nuestra salud es una decisión que comienza hoy!</h3>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+<p>
+<strong>EL TABAQUISMO</strong>
+</p>
+
+<p>
+Exposición educativa | Génesis • Elgin • Amaida • Diego
+</p>
+
+<p>
+© 2026
+</p>
+
+</footer>
+
+
+<a href="#inicio" class="top">↑</a>
+
+
+</body>
+</html>
